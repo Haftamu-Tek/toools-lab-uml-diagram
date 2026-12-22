@@ -1,0 +1,41 @@
+
+@startuml sequence-diagram
+
+title Library Management System - Book Borrowing
+
+actor Member
+participant "Library System" as System
+participant "Book Service" as Service
+database "Library Database" as DB
+
+Member -> System: Request to borrow book
+
+System -> Service: Check book availability
+
+Service -> DB: Find book details
+
+DB --> Service: Return book details
+
+alt Book is available
+
+    Service --> System: Book available
+
+    System -> Service: Create loan
+
+    Service -> DB: Save loan details
+
+    DB --> Service: Loan saved
+
+    Service --> System: Loan confirmed
+
+    System --> Member: Display borrowing success
+
+else Book is unavailable
+
+    Service --> System: Book unavailable
+
+    System --> Member: Display unavailable message
+
+end
+
+@enduml
